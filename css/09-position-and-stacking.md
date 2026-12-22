@@ -1,3 +1,10 @@
+---
+layout: default
+title: Position and stacking
+parent: CSS
+nav_order: 9
+---
+
 # Position and stacking
 
 Normal flow is polite: each element waits its turn in the document. `position`

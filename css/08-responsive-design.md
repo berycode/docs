@@ -1,3 +1,10 @@
+---
+layout: default
+title: Responsive design
+parent: CSS
+nav_order: 8
+---
+
 # Responsive design
 
 Responsive design is one idea with a lot of execution: **the layout should

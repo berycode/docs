@@ -1,3 +1,10 @@
+---
+layout: default
+title: Grid
+parent: CSS
+nav_order: 7
+---
+
 # Grid
 
 Flexbox gets things in a *line*. Grid gets them on a *plane*. When a layout has

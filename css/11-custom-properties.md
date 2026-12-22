@@ -1,3 +1,10 @@
+---
+layout: default
+title: Custom properties
+parent: CSS
+nav_order: 11
+---
+
 # Custom properties
 
 CSS variables look like a small feature — `--name: value` — and they're actually

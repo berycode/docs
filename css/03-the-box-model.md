@@ -1,3 +1,10 @@
+---
+layout: default
+title: The box model
+parent: CSS
+nav_order: 3
+---
+
 # The box model
 
 Every single thing on a web page is a rectangle. Text, images, the little heart

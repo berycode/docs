@@ -1,3 +1,10 @@
+---
+layout: default
+title: Flexbox
+parent: CSS
+nav_order: 6
+---
+
 # Flexbox
 
 Flexbox is CSS finally admitting: *sometimes you just want things in a row (or a

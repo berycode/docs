@@ -1,3 +1,10 @@
+---
+layout: default
+title: Motion
+parent: CSS
+nav_order: 10
+---
+
 # Motion
 
 Animation on the web has a bad reputation because most of it is bad: jerky,

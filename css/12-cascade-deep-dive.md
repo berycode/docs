@@ -1,3 +1,10 @@
+---
+layout: default
+title: The cascade, deep
+parent: CSS
+nav_order: 12
+---
+
 # The cascade, deep
 
 You met the cascade in [chapter 1](01-what-css-actually-does.md) — three lines:

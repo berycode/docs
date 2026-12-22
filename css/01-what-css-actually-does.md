@@ -1,3 +1,10 @@
+---
+layout: default
+title: What CSS actually does
+parent: CSS
+nav_order: 1
+---
+
 # What CSS actually does
 
 Here's the whole job in one sentence: **HTML says what things are, CSS says what

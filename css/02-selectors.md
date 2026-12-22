@@ -1,3 +1,10 @@
+---
+layout: default
+title: Selectors
+parent: CSS
+nav_order: 2
+---
+
 # Selectors
 
 A selector is a question you ask the document: *"which elements?"* The better your

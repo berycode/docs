@@ -1,3 +1,10 @@
+---
+layout: default
+title: Color and backgrounds
+parent: CSS
+nav_order: 4
+---
+
 # Color and backgrounds
 
 Color is where a page stops being a document and starts being a *place*. This

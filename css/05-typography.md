@@ -1,3 +1,10 @@
+---
+layout: default
+title: Typography
+parent: CSS
+nav_order: 5
+---
+
 # Typography
 
 Nobody reads a page with bad typography for longer than they have to. Most of
