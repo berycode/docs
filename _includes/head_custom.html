@@ -95,8 +95,10 @@
   .side-bar a.site-title,
   .side-bar .site-title {
     font-family: "Cabinet Grotesk", "Switzer", ui-sans-serif, system-ui, sans-serif;
-    font-weight: 900;
-    font-size: 20px;
+    font-weight: 900 !important;
+    /* !important is required: the theme locks .site-title font-size (and
+       font-weight at one breakpoint) with its own !important */
+    font-size: 20px !important;
     text-transform: uppercase;
     /* 24px + wide tracking made "BERYCODE DOCS" wrap to two lines in the
        280px sidebar; 20px + tighter tracking + nowrap keeps it on one line. */
@@ -211,12 +213,16 @@
     overflow-x: auto;
   }
 
-  /* The theme wraps every pre in div.highlight — a white card with a gray
-     hairline border, 4px radius and 12px padding — which double-framed our
-     dark panel. Unwrap it: the pre's own frame is the only frame, and the
-     pre scrolls itself (overflow-x above) so nothing clips. */
+  /* The theme wraps every pre in div.highlighter-rouge > div.highlight —
+     a white card with a gray hairline border, 4px radius and 12px padding
+     (theme selectors like `div.highlighter-rouge div.highlight` outrank a
+     bare `div.highlight`, and the white bg lives on the PARENT). Reset BOTH
+     levels with mirrored selectors so ours wins by order at equal
+     specificity: the pre's own frame is the only frame. */
+  div.highlighter-rouge,
+  div.listingblock > div.content,
   div.highlight,
-  .main-content div.highlight,
+  div.highlighter-rouge div.highlight,
   figure.highlight {
     background-color: transparent;
     border: none;
