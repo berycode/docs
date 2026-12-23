@@ -41,4 +41,590 @@
   button, input, select, textarea {
     font-family: inherit;
   }
-</style>
+
+  /* --- page canvas: cream paper, ink text, yellow selection --- */
+  html {
+    background-color: #faf5e9;
+  }
+
+  body {
+    background-color: #faf5e9;
+    color: #16130e;
+  }
+
+  ::selection {
+    background-color: #ffe14d;
+    color: #111111;
+  }
+
+  /* --- links: ink with underline, orange on hover, hard focus ring --- */
+  a,
+  .main-content a {
+    color: #16130e;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 3px solid #111111;
+    outline-offset: 2px;
+  }
+
+  /* --- header strip: cream like the page, heavy rule instead of the
+         theme's 1px hairline --- */
+  .main-header {
+    border-bottom: 3px solid #111111;
+  }
+
+  .side-bar + .main .main-header {
+    background-color: #faf5e9;
+  }
+
+  /* --- sidebar: secondary surface, 3px right border --- */
+  .side-bar {
+    background-color: #f1eadb;
+    border-right: 3px solid #111111;
+  }
+
+  a.site-title,
+  .side-bar a.site-title {
+    font-family: "Cabinet Grotesk", "Switzer", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    color: #111111;
+    text-decoration: none;
+    background-image: none;
+  }
+
+  .side-bar .site-nav .nav-list .nav-list-item .nav-list-link,
+  .side-bar .site-nav .nav-category-list .nav-list .nav-list-item .nav-list-link {
+    color: #16130e;
+    text-decoration: none;
+    border: 2px solid transparent;
+  }
+
+  /* Current page: just-the-docs.js adds .active to the link at runtime.
+     Selectors match the theme's own (0,5,0)/(0,6,0) rules so they win. */
+  .side-bar .site-nav .nav-list .nav-list-item .nav-list-link.active,
+  .side-bar .site-nav .nav-category-list .nav-list .nav-list-item .nav-list-link.active {
+    background-color: #ffe14d;
+    background-image: none;
+    border: 2px solid #111111;
+    box-shadow: 3px 3px 0 0 #111111;
+    color: #111111;
+    font-weight: 700;
+  }
+
+  .side-bar .site-nav .nav-list .nav-list-item .nav-list-expander,
+  .side-bar .site-nav .nav-category-list .nav-list .nav-list-item .nav-list-expander {
+    border: 2px solid transparent;
+    background-color: transparent;
+    background-image: none;
+    color: #57534e;
+  }
+
+  /* --- headings: rule under h2 for rhythm (h3 stays light) --- */
+  h2,
+  .main-content h2 {
+    border-bottom: 3px solid #111111;
+    padding-bottom: 0.35em;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  h3,
+  .main-content h3 {
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  /* Heading anchors keep the theme's show-on-hover behaviour; only the
+     brand colour changes, and the underline is dropped on the icon link. */
+  .main-content .anchor-heading {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .main-content .anchor-heading svg {
+    color: #ff5c1f;
+  }
+
+  /* --- code: dark ink panel for blocks, yellow chip for inline --- */
+  pre,
+  div.highlighter-rouge pre.highlight,
+  figure.highlight pre {
+    background-color: #16130e;
+    color: #f5f1e6;
+    border: 3px solid #111111;
+    box-shadow: 5px 5px 0 0 #111111;
+    padding: 1rem;
+    border-radius: 0;
+    margin: 1.5rem 0;
+    overflow-x: auto;
+  }
+
+  code,
+  :not(pre, figure) > code,
+  a code,
+  a:visited code {
+    background-color: #ffe14d;
+    color: #111111;
+    border: 2px solid #111111;
+    border-radius: 0;
+    padding: 0.05em 0.35em;
+  }
+
+  /* Inside a block the inline chip must not apply (the theme's own
+     div.highlighter-rouge code reset ties at 0,2,1; this wins by order). */
+  pre code,
+  div.highlighter-rouge code {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    color: inherit;
+  }
+
+  kbd {
+    background-color: #ffe14d;
+    color: #111111;
+    border: 2px solid #111111;
+    border-radius: 0;
+    box-shadow: 3px 3px 0 0 #111111;
+    padding: 0.1em 0.4em;
+  }
+
+  /* Syntax tokens: the theme's GitHub-light palette is unreadable on
+     #16130e, so first reset every token to the panel colour (0,2,1 beats
+     the theme's .highlight .k = 0,2,0), then accent with brand hues —
+     accents tie with the reset at 0,2,1 and win by order. */
+  .highlight pre [class] {
+    color: inherit;
+  }
+
+  .highlight pre .hll {
+    background-color: #57534e;
+  }
+
+  .highlight pre .k,
+  .highlight pre .kc,
+  .highlight pre .kd,
+  .highlight pre .kn,
+  .highlight pre .kp,
+  .highlight pre .kr,
+  .highlight pre .kt {
+    color: #ffe14d;
+  }
+
+  .highlight pre .s,
+  .highlight pre .sb,
+  .highlight pre .sc,
+  .highlight pre .sd,
+  .highlight pre .se,
+  .highlight pre .sh,
+  .highlight pre .si,
+  .highlight pre .sr,
+  .highlight pre .ss,
+  .highlight pre .sx,
+  .highlight pre .dl {
+    color: #ff7a45;
+  }
+
+  .highlight pre .c,
+  .highlight pre .cm,
+  .highlight pre .cp,
+  .highlight pre .cpf,
+  .highlight pre .c1,
+  .highlight pre .cs,
+  .highlight pre .ch {
+    color: #f1eadb;
+    opacity: 0.65;
+  }
+
+  .highlight pre .err {
+    color: #ff5c1f;
+  }
+
+  /* --- tables: heavy frame, yellow header row --- */
+  table,
+  .main-content table {
+    border: 3px solid #111111;
+    box-shadow: 5px 5px 0 0 #111111;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    margin: 1.5rem 0;
+  }
+
+  table th,
+  table td,
+  .main-content table th,
+  .main-content table td {
+    border: 2px solid #111111;
+    padding: 0.5rem 0.75rem;
+  }
+
+  table th,
+  .main-content table th {
+    background-color: #ffe14d;
+    color: #111111;
+    font-weight: 700;
+  }
+
+  table td,
+  .main-content table td {
+    background-color: #ffffff;
+    color: #16130e;
+  }
+
+  /* --- blockquotes: callout card --- */
+  blockquote,
+  .main-content blockquote {
+    background-color: #ffffff;
+    border: 3px solid #111111;
+    border-left: 6px solid #ff5c1f;
+    box-shadow: 3px 3px 0 0 #111111;
+    padding: 0.75rem 1rem;
+    margin: 1.5rem 0;
+    color: #16130e;
+  }
+
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* --- hr: one heavy rule, no theme gradient --- */
+  hr,
+  .main-content hr {
+    border: none;
+    border-top: 3px solid #111111;
+    height: 0;
+    background-color: transparent;
+    margin: 2.5rem 0;
+  }
+
+  /* --- buttons: yellow chips with hard shadows --- */
+  button,
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"],
+  .site-button,
+  #back-to-top {
+    display: inline-block;
+    background-color: #ffe14d;
+    border: 3px solid #111111;
+    border-radius: 0;
+    box-shadow: 3px 3px 0 0 #111111;
+    color: #111111;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.45em 0.9em;
+    cursor: pointer;
+  }
+
+  /* The menu toggle keeps the theme's flex icon centring. */
+  .site-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 0.75rem;
+  }
+
+  /* Footer links are buttons too — white chips so the spec'd orange hover
+     text keeps as much contrast as the palette allows. */
+  .site-footer a,
+  footer a {
+    display: inline-block;
+    background-color: #ffffff;
+    border: 3px solid #111111;
+    border-radius: 0;
+    box-shadow: 3px 3px 0 0 #111111;
+    color: #16130e;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.45em 0.9em;
+  }
+
+  /* --- page nav: prev / next chips --- */
+  .page-nav {
+    margin-top: 2.5rem;
+  }
+
+  .page-nav a {
+    display: inline-block;
+    background-color: #ffe14d;
+    border: 3px solid #111111;
+    border-radius: 0;
+    box-shadow: 3px 3px 0 0 #111111;
+    color: #111111;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.45em 0.9em;
+  }
+
+  /* --- search: white input in a 3px frame --- */
+  .search-input-wrap {
+    background-color: #ffffff;
+    border: 3px solid #111111;
+    border-radius: 0;
+    box-shadow: 3px 3px 0 0 #111111;
+  }
+
+  .search-input-wrap:focus-within {
+    border-color: #ff5c1f;
+  }
+
+  .search-input {
+    background-color: #ffffff;
+    border: none;
+    border-radius: 0;
+    color: #16130e;
+  }
+
+  .search-input:focus {
+    outline: 3px solid #111111;
+    /* inset so the wrap's overflow:hidden cannot clip the ring */
+    outline-offset: -6px;
+  }
+
+  .search-input::placeholder {
+    color: #57534e;
+    opacity: 1;
+  }
+
+  .search-results {
+    background-color: #ffffff;
+    border: 3px solid #111111;
+    border-radius: 0;
+    box-shadow: 5px 5px 0 0 #111111;
+  }
+
+  /* --- breadcrumbs: small muted chips, yellow current page --- */
+  .breadcrumb-nav,
+  .breadcrumb,
+  .breadcrumbs,
+  nav[aria-label="Breadcrumb"] {
+    color: #57534e;
+  }
+
+  .breadcrumb-nav a,
+  .breadcrumb a,
+  .breadcrumbs a,
+  nav[aria-label="Breadcrumb"] a {
+    color: #57534e;
+    text-decoration: none;
+  }
+
+  .breadcrumb-nav-list-item {
+    display: inline-block;
+    color: #57534e;
+  }
+
+  .breadcrumb-nav-list-item:last-child,
+  .breadcrumb-nav-list-item.active,
+  .breadcrumb-nav-list-item[aria-current] {
+    background-color: #ffe14d;
+    border: 2px solid #111111;
+    box-shadow: 3px 3px 0 0 #111111;
+    color: #111111;
+    font-weight: 700;
+    padding: 0.1em 0.5em;
+  }
+
+  /* --- on-this-page TOC: muted links, chipped active item --- */
+  .toc,
+  .table-of-contents,
+  .on-this-page,
+  nav[aria-label="Table of contents"] {
+    color: #57534e;
+  }
+
+  .toc a,
+  .table-of-contents a,
+  .on-this-page a,
+  nav[aria-label="Table of contents"] a {
+    display: block;
+    color: #57534e;
+    text-decoration: none;
+    border: 2px solid transparent;
+    padding: 0.15em 0.5em;
+  }
+
+  .toc a.active,
+  .toc li.active > a,
+  .toc a[aria-current],
+  .table-of-contents a.active,
+  .on-this-page a.active {
+    background-color: #ffe14d;
+    border: 2px solid #111111;
+    box-shadow: 3px 3px 0 0 #111111;
+    color: #111111;
+    font-weight: 700;
+  }
+
+  /* --- footer: heavy top rule, muted copy (content comes later) --- */
+  footer,
+  .main-content footer,
+  .site-footer {
+    border-top: 3px solid #111111;
+    color: #57534e;
+  }
+
+  footer,
+  .main-content footer {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+  }
+
+  /* --- media: visible, framed, no filters --- */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .main-content img {
+    border: 3px solid #111111;
+    box-shadow: 5px 5px 0 0 #111111;
+  }
+
+  /* --- motion: transitions and hover states only on hover-capable
+         pointers; touch devices get states without animated travel --- */
+  @media (hover: hover) {
+    a,
+    button,
+    input,
+    select,
+    textarea,
+    .site-button,
+    .nav-list-expander {
+      transition: transform 0.1s cubic-bezier(0.2, 0, 0, 1),
+                  box-shadow 0.1s cubic-bezier(0.2, 0, 0, 1),
+                  color 0.1s cubic-bezier(0.2, 0, 0, 1),
+                  background-color 0.1s cubic-bezier(0.2, 0, 0, 1),
+                  border-color 0.1s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    /* links go orange on hover (kept out of the base rules so touch
+       devices are not left with a sticky hover colour) */
+    a:hover {
+      color: #ff5c1f;
+    }
+
+    /* sidebar */
+    a.site-title:hover {
+      color: #ff5c1f;
+      background-image: none;
+    }
+
+    .side-bar .site-nav .nav-list .nav-list-item .nav-list-link:hover,
+    .side-bar .site-nav .nav-category-list .nav-list .nav-list-item .nav-list-link:hover {
+      background-color: #ffe14d;
+      background-image: none;
+      color: #16130e;
+    }
+
+    .side-bar .site-nav .nav-list .nav-list-item .nav-list-expander:hover,
+    .side-bar .site-nav .nav-category-list .nav-list .nav-list-item .nav-list-expander:hover {
+      background-color: #ffe14d;
+      background-image: none;
+      border-color: #111111;
+      color: #111111;
+      transform: translate(-2px, -2px);
+      box-shadow: 3px 3px 0 0 #111111;
+    }
+
+    .site-button:hover {
+      background-image: none;
+    }
+
+    /* press effect: lift off the page, shadow grows */
+    button:hover,
+    input[type="submit"]:hover,
+    input[type="button"]:hover,
+    input[type="reset"]:hover,
+    .site-button:hover,
+    .page-nav a:hover,
+    #back-to-top:hover,
+    .site-footer a:hover,
+    footer a:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 0 #111111;
+    }
+
+    .site-footer a:hover,
+    footer a:hover {
+      color: #ff5c1f;
+    }
+
+    /* toc hover chip */
+    .toc a:hover,
+    .table-of-contents a:hover,
+    .on-this-page a:hover {
+      background-color: #ffe14d;
+      color: #111111;
+    }
+  }
+
+  /* Press-down state stays outside the hover query so touch gets feedback,
+     but is placed after it so :active wins while a press is held. */
+  button:active,
+  input[type="submit"]:active,
+  input[type="button"]:active,
+  input[type="reset"]:active,
+  .site-button:active,
+  .page-nav a:active,
+  #back-to-top:active,
+  .site-footer a:active,
+  footer a:active,
+  .side-bar .site-nav .nav-list .nav-list-item .nav-list-expander:active,
+  .side-bar .site-nav .nav-category-list .nav-list .nav-list-item .nav-list-expander:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 0 #111111;
+  }
+
+  /* --- reduced motion: durations to (near) zero, no !important needed —
+         equal-specificity selectors placed last in the cascade beat both
+         the theme's rules and the transition list above --- */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms;
+      animation-duration: 0.01ms;
+      animation-iteration-count: 1;
+    }
+
+    html {
+      scroll-behavior: auto;
+    }
+
+    a,
+    button,
+    input,
+    select,
+    textarea,
+    .site-button,
+    .nav-list-expander {
+      transition-duration: 0.01ms;
+    }
+
+    .search,
+    .search-input-wrap,
+    .search-input,
+    .search-label,
+    .search-icon,
+    .search-results,
+    .search-overlay {
+      transition-duration: 0.01ms;
+    }
+  }
+
+  </style>
