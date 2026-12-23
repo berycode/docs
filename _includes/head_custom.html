@@ -92,11 +92,17 @@
   }
 
   a.site-title,
-  .side-bar a.site-title {
+  .side-bar a.site-title,
+  .side-bar .site-title {
     font-family: "Cabinet Grotesk", "Switzer", ui-sans-serif, system-ui, sans-serif;
     font-weight: 900;
+    font-size: 20px;
     text-transform: uppercase;
-    letter-spacing: -0.02em;
+    /* 24px + wide tracking made "BERYCODE DOCS" wrap to two lines in the
+       280px sidebar; 20px + tighter tracking + nowrap keeps it on one line. */
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    padding: 0.65rem 1.25rem;
     color: #111111;
     text-decoration: none;
     background-image: none;
@@ -107,6 +113,9 @@
     color: #16130e;
     text-decoration: none;
     border: 2px solid transparent;
+    /* theme default 4px 32px made long chapter titles wrap at browser
+       zoom > 100%; 1.25rem keeps every title on one line */
+    padding: 4px 1.25rem;
   }
 
   /* Current page: just-the-docs.js adds .active to the link at runtime.
@@ -127,6 +136,13 @@
     background-color: transparent;
     background-image: none;
     color: #57534e;
+    /* the generic button skin below gives every <button> a hard shadow;
+       on these transparent chevron buttons it rendered as a floating black
+       bar next to "Home" / "CSS" — kill it here */
+    box-shadow: none;
+    text-transform: none;
+    font-weight: 400;
+    padding: 0.25rem;
   }
 
   /* --- headings: rule under h2 for rhythm (h3 stays light) --- */
@@ -144,11 +160,37 @@
     margin-bottom: 0.75rem;
   }
 
-  /* Heading anchors keep the theme's show-on-hover behaviour; only the
-     brand colour changes, and the underline is dropped on the icon link. */
+  /* --- reading rhythm: 1.6 for the 50k-word columns, tight display
+         leading on headings --- */
+  .main-content,
+  #main-content,
+  .main-content p,
+  .main-content li,
+  .main-content dd {
+    line-height: 1.6;
+  }
+
+  .main-content h1,
+  .main-content h2,
+  .main-content h3,
+  .main-content h4,
+  .main-content h5,
+  .main-content h6 {
+    line-height: 1.2;
+  }
+
+  /* Heading anchors: hidden in the gutter until the heading is hovered
+     (or the link is keyboard-focused) — the theme leaves them at
+     opacity 1, which puts a dark "#" beside every heading. */
   .main-content .anchor-heading {
     text-decoration: none;
     color: inherit;
+    opacity: 0;
+    transition: opacity 0.15s cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .main-content .anchor-heading:focus-visible {
+    opacity: 1;
   }
 
   .main-content .anchor-heading svg {
@@ -167,6 +209,21 @@
     border-radius: 0;
     margin: 1.5rem 0;
     overflow-x: auto;
+  }
+
+  /* The theme wraps every pre in div.highlight — a white card with a gray
+     hairline border, 4px radius and 12px padding — which double-framed our
+     dark panel. Unwrap it: the pre's own frame is the only frame, and the
+     pre scrolls itself (overflow-x above) so nothing clips. */
+  div.highlight,
+  .main-content div.highlight,
+  figure.highlight {
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
   }
 
   code,
@@ -352,6 +409,36 @@
     padding: 0.45em 0.9em;
   }
 
+  /* Footer link rows: tidy chip grids instead of ragged inline wrapping.
+     Sidebar gets a 2x2 grid (280px column); the wide main-content footer
+     gets one flex row. */
+  .site-footer .bc-footer-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+  }
+
+  footer .bc-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+  }
+
+  .site-footer .bc-footer-links a,
+  footer .bc-footer-links a {
+    display: block;
+    text-align: center;
+    font-size: 0.8rem;
+    padding: 0.4em 0.4em;
+    white-space: nowrap;
+  }
+
+  footer .bc-footer-links a {
+    display: inline-block;
+  }
+
   /* --- page nav: prev / next chips --- */
   .page-nav {
     margin-top: 2.5rem;
@@ -413,6 +500,10 @@
   .breadcrumbs,
   nav[aria-label="Breadcrumb"] {
     color: #57534e;
+    /* clearance so the current-page chip's hard shadow does not collide
+       with the heavy rule directly beneath the breadcrumb row */
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.25rem;
   }
 
   .breadcrumb-nav a,
@@ -537,8 +628,21 @@
       background-image: none;
       border-color: #111111;
       color: #111111;
-      transform: translate(-2px, -2px);
-      box-shadow: 3px 3px 0 0 #111111;
+      /* no travel/shadow here: on a transparent 32px button the hard
+         shadow reads as a stray black bar, not as a press effect */
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* heading anchors fade in when the heading is hovered
+       (specificity beats the base opacity:0 rule above) */
+    .main-content h1:hover .anchor-heading,
+    .main-content h2:hover .anchor-heading,
+    .main-content h3:hover .anchor-heading,
+    .main-content h4:hover .anchor-heading,
+    .main-content h5:hover .anchor-heading,
+    .main-content h6:hover .anchor-heading {
+      opacity: 1;
     }
 
     .site-button:hover {
@@ -583,9 +687,7 @@
   .page-nav a:active,
   #back-to-top:active,
   .site-footer a:active,
-  footer a:active,
-  .side-bar .site-nav .nav-list .nav-list-item .nav-list-expander:active,
-  .side-bar .site-nav .nav-category-list .nav-list .nav-list-item .nav-list-expander:active {
+  footer a:active {
     transform: translate(2px, 2px);
     box-shadow: 1px 1px 0 0 #111111;
   }
