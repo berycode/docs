@@ -1,7 +1,14 @@
-// QA gate for the rewritten CSS docs: front matter, links, banned phrases, word counts.
+// QA gate for the docs: front matter, links, banned phrases, word counts.
+// Usage: node qa-docs.cjs [language-dir] [nav-parent]   e.g. node qa-docs.cjs java Java
 const fs = require("fs");
 const path = require("path");
-const dir = path.join(__dirname, "css");
+const lang = process.argv[2] || "css";
+const parentName = process.argv[3] || "CSS";
+const dir = path.join(__dirname, lang);
+if (!fs.existsSync(dir)) {
+  console.error(`No such docs folder: ${dir}`);
+  process.exit(2);
+}
 const files = fs.readdirSync(dir).filter((f) => /^\d\d-.*\.md$/.test(f)).sort();
 const banned = [
   "delve", "leverage", "robust", "seamless", "unlock", "elevate", "tapestry",
@@ -22,7 +29,7 @@ for (const f of files) {
     const fm = s.slice(4, s.indexOf("\n---", 4));
     if (!/layout: default/.test(fm)) issues.push(`${f}: front matter missing layout`);
     if (!/title: .+/.test(fm)) issues.push(`${f}: front matter missing title`);
-    if (!/parent: CSS/.test(fm)) issues.push(`${f}: front matter missing parent`);
+    if (!new RegExp(`parent: ${parentName}`).test(fm)) issues.push(`${f}: front matter missing parent ${parentName}`);
     if (!/nav_order: \d+/.test(fm)) issues.push(`${f}: front matter missing nav_order`);
   }
   const body = s.replace(/^---\n[\s\S]*?\n---\n/, "");
@@ -39,12 +46,17 @@ for (const f of files) {
     if (!fs.existsSync(path.join(dir, m[1]))) issues.push(`${f}: broken link ${m[1]}`);
   }
   // banned phrases
-  const low = body.toLowerCase();
+  // Exempt fenced code blocks and inline code: API names like
+  // ReentrantLock.unlock() are not prose AI-tells.
+  const prose = body
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/`[^`\n]*`/g, " ")
+    .toLowerCase();
   for (const b of banned) {
-    let idx = low.indexOf(b);
+    let idx = prose.indexOf(b);
     while (idx !== -1) {
       issues.push(`${f}: banned phrase "${b}" at char ${idx}`);
-      idx = low.indexOf(b, idx + b.length);
+      idx = prose.indexOf(b, idx + b.length);
     }
   }
   // answers count matches questions count

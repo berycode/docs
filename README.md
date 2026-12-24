@@ -10,6 +10,7 @@ about the parts that bite.
 | Language | Status | Start here |
 | --- | --- | --- |
 | CSS | Complete — basic to advanced | [css/](css/README.md) |
+| Java | Complete — basic to advanced | [java/](java/README.md) |
 | More languages | Coming soon | — |
 
 ## How these docs are organized

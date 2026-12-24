@@ -17,6 +17,7 @@ about the parts that bite.
 | Language | Status | Start here |
 | --- | --- | --- |
 | CSS | Complete — basic to advanced | [CSS documentation](css/) |
+| Java | Complete — basic to advanced | [Java documentation](java/) |
 | More languages | Coming soon | — |
 
 ## How these docs are organized

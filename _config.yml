@@ -22,4 +22,5 @@ kramdown:
 exclude:
   - README.md
   - css/README.md
+  - java/README.md
   - qa-docs.cjs
