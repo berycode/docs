@@ -620,7 +620,9 @@ That loop — edit, run, read the error — is chapter 02's feedback cycle.
    `~(x & mask)`** because `~` binds tighter: the first inverts then masks
    (`12`), the second masks then inverts (`-4`).
 
-## What you know now- `/` is true division, `//` floors toward −∞ while C truncates, `%`
+## What you know now
+
+- `/` is true division, `//` floors toward −∞ while C truncates, `%`
   follows the divisor — one rounding pinned by
   `a == (a // b) * b + a % b`, so positive divisors give positive modulo
   free.
