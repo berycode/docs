@@ -11,6 +11,7 @@ about the parts that bite.
 | --- | --- | --- |
 | CSS | Complete — basic to advanced | [css/](css/README.md) |
 | Java | Complete — basic to advanced | [java/](java/README.md) |
+| Python | Complete — basic to advanced | [python/](python/README.md) |
 | More languages | Coming soon | — |
 
 ## How these docs are organized

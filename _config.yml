@@ -23,4 +23,5 @@ exclude:
   - README.md
   - css/README.md
   - java/README.md
+  - python/README.md
   - qa-docs.cjs

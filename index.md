@@ -18,6 +18,7 @@ about the parts that bite.
 | --- | --- | --- |
 | CSS | Complete — basic to advanced | [CSS documentation](css/) |
 | Java | Complete — basic to advanced | [Java documentation](java/) |
+| Python | Complete — basic to advanced | [Python documentation](python/) |
 | More languages | Coming soon | — |
 
 ## How these docs are organized
